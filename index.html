@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="7233eb2dcb5808f8bd6a47d3f45b7cabbecf46dc2053426b35e2c8e1befa958f" data-bytes="6846711">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2TYNQoXTkMhI651POCG7Igd5nrxRxLB0b66eq7atQo4=' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src blob: data:; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="apple-mobile-web-app-title" content="漫游记">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <title>漫游记 · 手机路书</title>
+  <style id="intro">
+    *{box-sizing:border-box}
+    html{color-scheme:light;background:#f6f8f6;font:100%/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#19382f}
+    body{margin:0}
+    main{display:grid;place-content:center;min-height:100vh;min-height:100svh;padding:26px 22px 9vh}
+    article{background:#fff;border-radius:24px;width:min(100%,376px);box-shadow:0 14px 50px #153e3020;border:1px solid #dce8de;overflow:hidden;text-align:center;justify-self:center}
+    .cover{position:relative;background:#f3f1d9;height:151px;overflow:hidden}
+    .cover svg{width:100%;height:100%;display:block}
+    .copy{padding:28px 25px 32px}
+    .brand{font-weight:650;display:flex;align-items:center;gap:6px;position:absolute;left:20px;top:16px;font-size:20px;letter-spacing:1px}
+    .brand img{border-radius:8px;width:33px;height:33px}
+    h1{font-size:1.32rem;line-height:1.4;margin:0;letter-spacing:.02em}
+    p{font-size:1rem;margin:12px auto 0;color:#486259;max-width:19em;overflow-wrap:anywhere;text-wrap:pretty}
+    button{margin:18px auto 0;border:0;border-radius:13px;background:#106450;color:white;padding:11px 23px;font:inherit;font-weight:600;cursor:pointer}
+    progress{height:8px;display:block;border:0;border-radius:8px;margin:20px auto 0;max-width:92%;width:300px;overflow:hidden;background:#e1ede8;color:#187767;accent-color:#187767}
+    progress::-webkit-progress-bar{background:#e1ede8}
+    progress::-webkit-progress-value{background:#187767;border-radius:8px}
+    [hidden]{display:none}
+    .privacy{font-size:.86rem;margin-top:20px;text-align:center;color:#51695e;display:flex;align-items:center;justify-content:center;gap:7px}
+    .privacy svg{width:16px;height:16px}
+    @media(prefers-reduced-motion:no-preference){.dot{animation:float 2.7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px)}}}
+  </style>
+</head>
+<body data-view="handbook">
+  <main id="welcome">
+    <article>
+      <div class="cover" aria-hidden="true">
+        <svg viewBox="0 0 374 151" fill="none" preserveAspectRatio="xMidYMid slice">
+          <rect width="374" height="151" fill="#f6f1dd"/>
+          <circle cx="287" cy="45" r="25" fill="#f9b86e"/>
+          <path d="M0 89L42 72L80 86L109 59L136 74L195 31L252 76L308 51L374 95V151H0Z" fill="#cbded0"/>
+          <path d="M0 86Q45 66 122 102T278 86Q334 48 374 76V151H0Z" fill="#91c2ac"/>
+          <path d="M0 100Q80 92 160 120T374 85V151H0Z" fill="#478e7e"/>
+          <path d="M0 127Q82 101 175 133T374 106V151H0Z" fill="#286c5d"/>
+          <path d="M-3 144Q62 99 131 124T237 108Q256 90 335 93T387 72" stroke="#fff8dd" stroke-linecap="round" stroke-width="2.3" stroke-dasharray="4 6"/>
+          <circle cx="84" cy="116" r="5" fill="#fff8dd"/><circle cx="84" cy="116" r="2.5" fill="#e2662b"/>
+          <g class="dot"><path d="M256 74c0 10-13 20-13 20s-13-10-13-20a13 13 0 1 1 26 0Z" fill="#ee6935" stroke="#fffdf2" stroke-width="2"/><circle cx="243" cy="74" r="4.5" fill="#fffdf2"/></g>
+          <path d="M164 30q6-1 10 4q3-6 9-6m12-12q4 0 7 3q3-4 8-4" stroke="#548077" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <div class="brand"><img src="./icon.png" alt="">漫游记</div>
+      </div>
+      <div class="copy" role="status" aria-live="polite">
+        <h1 id="message">正在打开路书</h1>
+        <p id="detail">初次打开需下载离线地图和导览图。</p>
+        <progress id="meter" aria-label="路书下载进度" hidden></progress>
+        <button type="button" id="retry" hidden>重新加载</button>
+        <noscript>请在系统浏览器中开启 JavaScript，再打开专属链接。</noscript>
+      </div>
+    </article>
+    <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M12 14v4"/></svg>加密路书 · 仅在本机解密</div>
+  </main>
+  <template id="frame"><a href="#main" class="skip">跳到行程</a>
+  <header id="bar"></header>
+  <div id="notice" role="status" hidden></div>
+  <main id="main" tabindex="-1"></main>
+  <footer id="foot"></footer>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="print"></div></template>
+  <script type="module">const byId = (id) => document.getElementById(id);
+const edition = document.documentElement.dataset.edition;
+const total = Number(document.documentElement.dataset.bytes);
+const address = new URL('./book.bin?v=' + edition, location.href);
+const cacheName = 'manyouji:pages:' + new URL('./', location.href).pathname + ':' + edition;
+const meter = byId('meter');
+const retry = byId('retry');
+retry.addEventListener('click', () => location.reload());
+window.addEventListener('hashchange', () => location.reload());
+function notice(title, explanation, canRetry = false) {
+  meter.hidden = true;
+  byId('message').textContent = title;
+  byId('detail').textContent = explanation;
+  retry.hidden = !canRetry;
+}
+async function valid(bytes) {
+  if (bytes.byteLength !== total) return false;
+  const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return [...sum].map((b) => b.toString(16).padStart(2, '0')).join('') === edition;
+}
+async function readBook() {
+  let cache;
+  try {
+    cache = await caches.open(cacheName);
+    const hit = await cache.match(address);
+    if (hit) {
+      const bytes = await hit.arrayBuffer();
+      if (await valid(bytes)) return bytes;
+      await cache.delete(address);
+    }
+  } catch {
+    /* Private browsing may disable CacheStorage. */
+  }
+  meter.hidden = false;
+  meter.max = total;
+  const controller = new AbortController();
+  let timer;
+  function renew() {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(), 45000);
+  }
+  renew();
+  try {
+    const response = await fetch(address, {
+      cache: 'no-cache',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: controller.signal,
+    });
+    if (!response.ok || response.redirected) throw Error('download');
+    let bytes;
+    if (!response.body) bytes = await response.arrayBuffer();
+    else {
+      const reader = response.body.getReader(),
+        file = new Uint8Array(total);
+      let offset = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        renew();
+        if (offset + value.length > total) throw Error('version');
+        file.set(value, offset);
+        offset += value.length;
+        meter.value = offset;
+      }
+      if (offset !== total) throw Error('truncated');
+      bytes = file.buffer;
+    }
+    if (!(await valid(bytes))) throw Error('version');
+    if (cache) {
+      try {
+        await cache.put(
+          address,
+          new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream' } })
+        );
+      } catch {
+        /* The current view still works without persistent storage. */
+      }
+    }
+    return bytes;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function decodeFiles(buffer) {
+  const length = new DataView(buffer).getUint32(0);
+  const decoder = new TextDecoder();
+  const entries = JSON.parse(decoder.decode(new Uint8Array(buffer, 4, length)));
+  const urls = new Map();
+  let at = 4 + length,
+    code,
+    styles;
+  for (const [name, type, size] of entries) {
+    const piece = new Uint8Array(buffer, at, size);
+    at += size;
+    if (name === 'script') code = decoder.decode(piece);
+    else if (name === 'style') styles = decoder.decode(piece);
+    else urls.set(name, URL.createObjectURL(new Blob([piece], { type })));
+  }
+  if (at !== buffer.byteLength || !code || !styles) throw Error('incomplete');
+  const render = (str) =>
+    str.replace(/\.\/assets\/[\w-]+\.(?:ttf|png|webp|svg)/g, (name) => {
+      if (!urls.has(name)) throw Error('asset');
+      return urls.get(name);
+    });
+  return { code: render(code), styles: render(styles) };
+}
+async function openBook() {
+  const token = /^#k=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1];
+  if (!token)
+    return notice('请用专属链接打开', '点开收到的完整链接，或扫描专属二维码。请保留网址中 # 后面的部分。');
+  if (!globalThis.crypto?.subtle || !window.isSecureContext)
+    return notice('请用系统浏览器打开', '请把完整的 HTTPS 链接粘贴到 Safari 或 Chrome 的地址栏里。');
+  let bytes;
+  try {
+    bytes = await readBook();
+  } catch {
+    return notice(
+      '路书还没加载好',
+      navigator.onLine
+        ? '请检查网络后重试。首次打开需要下载地图和导览图。'
+        : '这台设备还没存好离线版，请联网后重试。',
+      true
+    );
+  }
+  let key, data;
+  try {
+    const raw = Uint8Array.from(atob(token.replaceAll('-', '+').replaceAll('_', '/') + '='), (c) =>
+      c.charCodeAt(0)
+    );
+    key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    raw.fill(0);
+    data = await crypto.subtle.decrypt(
+      {
+        name: 'AES-GCM',
+        iv: new Uint8Array(bytes, 0, 12),
+        tagLength: 128,
+        additionalData: new TextEncoder().encode('manyouji/book/v1'),
+      },
+      key,
+      new Uint8Array(bytes, 12)
+    );
+  } catch {
+    return notice('专属链接不匹配', '请重新打开最新的完整链接，或扫描对应的专属二维码。');
+  }
+  const { code, styles } = decodeFiles(data);
+  const moduleUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  let start;
+  try {
+    start = (await import(moduleUrl)).default;
+  } finally {
+    URL.revokeObjectURL(moduleUrl);
+  }
+  const css = document.createElement('style');
+  css.textContent = styles;
+  byId('intro').replaceWith(css);
+  const frame = byId('frame').content.cloneNode(true);
+  document.body.replaceChildren(frame);
+  document.querySelector('.skip')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    byId('main').focus();
+  });
+  start(key);
+}
+openBook().catch(() => {
+  if (byId('message')) notice('暂时无法打开', '请使用新版 Safari 或 Chrome，重新打开完整链接。', true);
+  else document.body.textContent = '路书加载失败，请刷新重试。';
+});</script>
+</body>
+</html>
