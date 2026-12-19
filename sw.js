@@ -1,7 +1,7 @@
 // Cache the public entry and the authenticated ciphertext only. Never cache navigation URLs.
 const base = new URL('./', self.location.href);
 const prefix = 'manyouji:pages:' + base.pathname + ':';
-const cacheName = prefix + '7233eb2dcb5808f8bd6a47d3f45b7cabbecf46dc2053426b35e2c8e1befa958f';
+const cacheName = prefix + '16e97630df3a60e6458edc157cff5761facf87b5d790cf5c455719bc9179876e';
 const page = new URL('index.html', base).href;
 const icon = new URL('icon.png', base).href;
 self.addEventListener('install', (event) =>
